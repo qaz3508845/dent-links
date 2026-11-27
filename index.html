@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#15171c">
+  <title>Dent | 工程懶一點</title>
+  <meta name="description" content="因為懶，所以將一切自動化">
+  <meta property="og:title" content="Dent | 工程懶一點">
+  <meta property="og:description" content="因為懶，所以將一切自動化">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="avatar.png">
+  <link rel="icon" href="avatar.png" type="image/png">
+  <style>
+    :root {
+      --bg: #15171c;
+      --fg: #f1f3ee;
+      --muted: #9aa19a;
+      --lime: #b8ec2e;
+      --lime-dim: rgba(184, 236, 46, 0.16);
+      --card: #1c1f26;
+      --card-hover: #22262e;
+      --line: #2a2e36;
+      --safe-top: env(safe-area-inset-top, 0px);
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body { min-height: 100%; }
+
+    body {
+      font-family: "PingFang TC", "Noto Sans TC", "Hiragino Sans TC", "Microsoft JhengHei", system-ui, sans-serif;
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(ellipse 80% 40% at 50% 0%, rgba(184, 236, 46, 0.08), transparent 60%),
+        radial-gradient(rgba(241, 243, 238, 0.05) 1px, transparent 1px);
+      background-size: auto, 18px 18px;
+      background-attachment: fixed;
+      color: var(--fg);
+      -webkit-font-smoothing: antialiased;
+      display: flex;
+      justify-content: center;
+      padding: calc(32px + var(--safe-top)) 20px calc(28px + var(--safe-bottom));
+    }
+
+    .page {
+      width: 100%;
+      max-width: 400px;
+      text-align: center;
+    }
+
+    .avatar {
+      width: 112px;
+      height: 112px;
+      margin: 8px auto 20px;
+      border-radius: 50%;
+      overflow: hidden;
+      border: 2px solid var(--lime);
+      box-shadow: 0 0 0 6px var(--lime-dim), 0 12px 40px rgba(0, 0, 0, 0.35);
+      background: var(--bg);
+    }
+
+    .avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    h1 {
+      font-size: 1.375rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      line-height: 1.35;
+      margin: 0 8px 8px;
+    }
+
+    .bio {
+      font-size: 0.9375rem;
+      color: var(--muted);
+      line-height: 1.6;
+      margin: 0 16px 24px;
+    }
+
+    .section-label {
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      color: var(--muted);
+      text-align: left;
+      margin: 0 4px 8px;
+    }
+
+    .latest {
+      margin: 0 0 22px;
+      text-align: left;
+    }
+
+    .latest-card {
+      display: block;
+      text-decoration: none;
+      color: var(--fg);
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      overflow: hidden;
+      transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+    }
+
+    .latest-card:hover,
+    .latest-card:focus-visible {
+      background: var(--card-hover);
+      border-color: var(--lime);
+      box-shadow: 0 0 0 3px var(--lime-dim);
+      transform: translateY(-1px);
+      outline: none;
+    }
+
+    .latest-thumb {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 3 / 1;
+      object-fit: cover;
+      object-position: center;
+      background: #0b0d10;
+    }
+
+    .latest-meta {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 14px;
+      font-size: 0.9375rem;
+      font-weight: 600;
+    }
+
+    .latest-meta .arrow {
+      margin-left: auto;
+    }
+
+    nav {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .link {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      min-height: 56px;
+      padding: 12px 16px 12px 14px;
+      background: var(--card);
+      color: var(--fg);
+      text-decoration: none;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      font-size: 1rem;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+      transition: transform 0.15s ease, background 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .link:hover,
+    .link:focus-visible {
+      background: var(--card-hover);
+      border-color: var(--lime);
+      box-shadow: 0 0 0 3px var(--lime-dim);
+      transform: translateY(-1px);
+      outline: none;
+    }
+
+    .link:active { transform: translateY(0); }
+
+    .link.primary {
+      background: var(--lime);
+      color: var(--bg);
+      border-color: var(--lime);
+    }
+
+    .link.primary:hover,
+    .link.primary:focus-visible {
+      background: #c6f44a;
+      border-color: #c6f44a;
+      box-shadow: 0 0 0 3px var(--lime-dim);
+    }
+
+    .link.invite {
+      margin-top: 8px;
+      background: var(--lime-dim);
+      border: 1.5px solid var(--lime);
+      color: var(--fg);
+    }
+
+    .link.invite:hover,
+    .link.invite:focus-visible {
+      background: rgba(184, 236, 46, 0.24);
+      border-color: var(--lime);
+    }
+
+    .icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      flex: 0 0 36px;
+      display: grid;
+      place-items: center;
+      background: var(--lime-dim);
+      color: var(--lime);
+    }
+
+    .link.primary .icon {
+      background: rgba(21, 23, 28, 0.16);
+      color: var(--bg);
+    }
+
+    .icon svg {
+      width: 18px;
+      height: 18px;
+      fill: currentColor;
+    }
+
+    .label { flex: 1; text-align: left; }
+
+    .arrow {
+      color: var(--muted);
+      font-size: 0.95rem;
+      line-height: 1;
+    }
+
+    .link.primary .arrow { color: var(--bg); }
+    .link.invite .arrow { color: var(--lime); }
+
+    footer {
+      margin-top: 32px;
+      font-size: 0.75rem;
+      color: #6d736d;
+      letter-spacing: 0.04em;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .link, .latest-card { transition: none; }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <div class="avatar">
+      <img src="avatar.png" width="112" height="112" alt="Dent 工程懶一點">
+    </div>
+    <h1>Dent | 工程懶一點</h1>
+    <p class="bio">因為懶，所以將一切自動化</p>
+
+    <!-- LATEST_VIDEO_START
+      最新影片：之後換片只改這一區 (id、縮圖、標題)
+      也可由 scripts/update_latest.py 自動改
+      目前 id: FTcupQyD9sw
+      目前標題: AI 記憶（下）
+      縮圖格式: https://i.ytimg.com/vi/<id>/hqdefault.jpg
+    -->
+    <section class="latest" aria-label="最新影片" data-latest-id="FTcupQyD9sw">
+      <div class="section-label">最新影片</div>
+      <a class="latest-card" href="https://www.youtube.com/watch?v=FTcupQyD9sw&utm_source=dent_links&utm_medium=link_in_bio&utm_content=latest" target="_blank" rel="noopener noreferrer">
+        <img class="latest-thumb" src="https://i.ytimg.com/vi/FTcupQyD9sw/hqdefault.jpg" width="480" height="160" alt="AI 記憶（下）">
+        <div class="latest-meta">
+          <span class="label">AI 記憶（下）</span>
+          <span class="arrow" aria-hidden="true">↗</span>
+        </div>
+      </a>
+    </section>
+    <!-- LATEST_VIDEO_END -->
+
+    <nav aria-label="社群與頻道連結">
+      <a class="link primary" href="https://www.youtube.com/@dent_chen?utm_source=dent_links&utm_medium=link_in_bio&utm_content=youtube" target="_blank" rel="noopener noreferrer">
+        <span class="icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31.5 31.5 0 0 0 0 12a31.5 31.5 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31.5 31.5 0 0 0 24 12a31.5 31.5 0 0 0-.5-5.8zM9.8 15.6V8.4L15.8 12z"/></svg>
+        </span>
+        <span class="label">YouTube</span>
+        <span class="arrow" aria-hidden="true">↗</span>
+      </a>
+
+      <a class="link" href="https://www.youtube.com/playlist?list=PLI5-yvPn_8K4&utm_source=dent_links&utm_medium=link_in_bio&utm_content=playlist_ai_lazy" target="_blank" rel="noopener noreferrer">
+        <span class="icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M4 6h14v2H4V6zm0 5h14v2H4v-2zm0 5h10v2H4v-2zm15.5-1.5v5l4-2.5-4-2.5z"/></svg>
+        </span>
+        <span class="label">AI 懶人包</span>
+        <span class="arrow" aria-hidden="true">↗</span>
+      </a>
+
+      <!--
+        TODO: Vibe Coding 必修課播放清單
+        2026-11-27 查過 @dent_chen / UCClVLXcep5w0LqF4yz6ao0Q 的公開播放清單，目前只有這 3 個:
+          AI 懶人包            https://www.youtube.com/playlist?list=PLI5-yvPn_8K4
+          AI 懶人包｜Lv.2 入門款 https://www.youtube.com/playlist?list=PLLB4K841fEi8
+          Lv.4 中階技巧         https://www.youtube.com/playlist?list=PLC5MWr-wJd0Y
+        沒有名稱含 Vibe Coding 或 必修課 的公開清單。EP01 長片仍是私人，清單可能還沒建、或建了但未公開。
+        清單公開後，把下面這顆按鈕的註解拿掉，並把 PLAYLIST_TODO_VIBE_CODING 換成真實 id。
+        <a class="link" href="https://www.youtube.com/playlist?list=PLAYLIST_TODO_VIBE_CODING&utm_source=dent_links&utm_medium=link_in_bio&utm_content=playlist_vibe_coding" target="_blank" rel="noopener noreferrer">
+          <span class="label">Vibe Coding 必修課</span>
+        </a>
+      -->
+
+      <a class="link" href="https://discord.gg/VjxtmzqCHv" target="_blank" rel="noopener noreferrer">
+        <span class="icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M19.27 5.33A17.4 17.4 0 0 0 14.86 4l-.2.4c1.4.24 2.76.7 4.04 1.37-1.55-.7-3.2-1.18-4.9-1.4A12.6 12.6 0 0 0 12 4.2c-.6 0-1.2.06-1.8.16-1.7.22-3.35.7-4.9 1.4A15.7 15.7 0 0 1 9.34 4.4L9.14 4a17.4 17.4 0 0 0-4.41 1.33C2.18 9.05 1.57 12.7 1.8 16.3c1.86 1.38 3.66 2.22 5.44 2.77l.64-1.1c-1.86-.56-3.42-1.56-3.42-1.56s.2.14.55.33c2.05.9 4.12 1.44 6.4 1.5h.18c2.28-.06 4.35-.6 6.4-1.5.36-.19.55-.33.55-.33s-1.56 1-3.42 1.56l.64 1.1c1.78-.55 3.58-1.39 5.44-2.77.27-3.97-.4-7.58-2.55-10.97zM9.1 13.9c-.82 0-1.5-.74-1.5-1.66s.66-1.66 1.5-1.66 1.52.74 1.52 1.66-.68 1.66-1.52 1.66zm5.8 0c-.82 0-1.5-.74-1.5-1.66s.66-1.66 1.5-1.66 1.52.74 1.52 1.66-.68 1.66-1.52 1.66z"/></svg>
+        </span>
+        <span class="label">Discord 社群</span>
+        <span class="arrow" aria-hidden="true">↗</span>
+      </a>
+
+      <a class="link" href="https://www.threads.com/@dent_pinglang" target="_blank" rel="noopener noreferrer">
+        <span class="icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M16.3 10.7c-.1-2.6-1.5-4.1-4-4.2-2.4-.1-4.1 1.4-4.3 3.8v.2c0 1.5.8 2.6 2.1 3.1-1.4.5-2.3 1.5-2.2 3 .1 2 1.6 3.2 3.9 3.2 1.4 0 2.6-.5 3.4-1.4.3.6.7 1.2 1.2 1.6l1.2-1.1c-.5-.4-1-1-1.3-1.6.7-.9 1.1-2.1 1.1-3.4 0-1.1-.2-2.1-.6-3.2zm-4.1 6.8c-1.3 0-2.1-.7-2.2-1.8 0-1.1.9-1.8 2.6-1.9.5 0 1.1.1 1.5.2-.2 2-1.2 3.5-1.9 3.5zm.2-5.2c-1.5-.1-2.4-.8-2.5-2 0-1.2.8-2 2.1-2.1 1.4 0 2.2.8 2.3 2.1v.2c-.6-.1-1.2-.2-1.9-.2z"/></svg>
+        </span>
+        <span class="label">Threads</span>
+        <span class="arrow" aria-hidden="true">↗</span>
+      </a>
+
+      <a class="link" href="https://www.instagram.com/dent_pinglang/" target="_blank" rel="noopener noreferrer">
+        <span class="icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M12 7.2A4.8 4.8 0 1 0 16.8 12 4.8 4.8 0 0 0 12 7.2zm0 7.9A3.1 3.1 0 1 1 15.1 12 3.1 3.1 0 0 1 12 15.1zm6.1-8.2a1.1 1.1 0 1 1-1.1-1.1 1.1 1.1 0 0 1 1.1 1.1zM12 4.6c-1.6 0-5.1-.1-6.6.5a3.8 3.8 0 0 0-2.2 2.2c-.6 1.5-.5 5-.5 6.6s-.1 5.1.5 6.6a3.8 3.8 0 0 0 2.2 2.2c1.5.6 5 .5 6.6.5s5.1.1 6.6-.5a3.8 3.8 0 0 0 2.2-2.2c.6-1.5.5-5 .5-6.6s.1-5.1-.5-6.6a3.8 3.8 0 0 0-2.2-2.2c-1.5-.6-5-.5-6.6-.5zm0 15.2c-1.5 0-4.8.1-6.1-.4a2.2 2.2 0 0 1-1.2-1.2c-.5-1.3-.4-4.6-.4-6.1s-.1-4.8.4-6.1a2.2 2.2 0 0 1 1.2-1.2c1.3-.5 4.6-.4 6.1-.4s4.8-.1 6.1.4a2.2 2.2 0 0 1 1.2 1.2c.5 1.3.4 4.6.4 6.1s.1 4.8-.4 6.1a2.2 2.2 0 0 1-1.2 1.2c-1.3.5-4.6.4-6.1.4z"/></svg>
+        </span>
+        <span class="label">Instagram</span>
+        <span class="arrow" aria-hidden="true">↗</span>
+      </a>
+
+      <a class="link" href="https://www.facebook.com/profile.php?id=61596850234744" target="_blank" rel="noopener noreferrer">
+        <span class="icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M14 9h3V6h-3c-2.2 0-4 1.8-4 4v2H8v3h2v7h3v-7h2.6l.4-3H13v-2c0-.6.4-1 1-1z"/></svg>
+        </span>
+        <span class="label">Facebook 粉專</span>
+        <span class="arrow" aria-hidden="true">↗</span>
+      </a>
+
+      <!--
+        合作邀約：信箱還沒定，先藏起來。地址確定後拿掉這段註解，并把 EMAIL_TODO 換成真實信箱
+      <a class="link invite" href="mailto:EMAIL_TODO?subject=合作邀約">
+        <span class="icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 4-8 5L4 8V6l8 5 8-5z"/></svg>
+        </span>
+        <span class="label">合作邀約</span>
+        <span class="arrow" aria-hidden="true">↗</span>
+      </a>
+      -->
+    </nav>
+
+    <footer>Dent | 工程懶一點</footer>
+  </main>
+</body>
+</html>
