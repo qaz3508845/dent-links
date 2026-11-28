@@ -15,6 +15,9 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
+      - name: Offline tests
+        run: python3 -m unittest discover -s tests
+
       - name: Fetch newest public video and rewrite card
         run: python3 scripts/update_latest.py
 

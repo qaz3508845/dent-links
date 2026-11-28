@@ -454,7 +454,9 @@ def read_current(html: str) -> tuple[str, str]:
 def apply_update(html: str, vid: str, title: str) -> str:
     if not BLOCK_RE.search(html):
         raise ValueError("index.html is missing LATEST_VIDEO_START / LATEST_VIDEO_END markers")
-    return BLOCK_RE.sub(render_block(vid, title), html, count=1)
+    block = render_block(vid, title)
+    # Callable replacement so a backslash in the title stays literal text.
+    return BLOCK_RE.sub(lambda _m: block, html, count=1)
 
 
 def default_index_path() -> Path:
